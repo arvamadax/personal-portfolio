@@ -2,7 +2,7 @@
 
 Personal site of Arva Mada Jayastu, Computer Engineering student at Universitas Brawijaya.
 
-**Live:** https://portfolio.codewithus.me
+**Live:** https://arva.web.id
 
 ## Features
 

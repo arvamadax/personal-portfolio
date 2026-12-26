@@ -6,7 +6,7 @@ import "./motion.css";
 
 export const metadata: Metadata = {
   // Ganti kalau domain portofolio berubah (dipakai untuk URL absolut gambar pratinjau link).
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://portfolio.codewithus.me"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://arva.web.id"),
   title: { default: "Arva Mada | Computer Engineering", template: "%s | Arva Mada" },
   description: "Computer Engineering student at Universitas Brawijaya. Embedded systems, C++, and the code that runs on small hardware.",
   openGraph: { title: "Arva Mada | Computer Engineering", images: ["/profile.jpg"], type: "website" },

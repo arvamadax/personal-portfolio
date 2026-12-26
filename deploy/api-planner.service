@@ -1,4 +1,4 @@
-# API Planner untuk portfolio.codewithus.me/planner: instance KEDUA dari server/api.js milik repo web-faya
+# API Planner untuk arva.web.id/planner: instance KEDUA dari server/api.js milik repo web-faya
 # (kode yang sama dengan Study Buddy Faya, config & data terpisah, port 8162).
 #
 #   sudo install -d -m 700 -o arvamadax /etc/study-buddy-arva
@@ -10,7 +10,7 @@
 #   curl -s localhost:8162/api/status
 
 [Unit]
-Description=Portfolio planner (portfolio.codewithus.me) - API
+Description=Portfolio planner (arva.web.id) - API
 After=network-online.target
 Wants=network-online.target
 

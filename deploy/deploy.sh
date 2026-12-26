@@ -17,7 +17,7 @@ fi
 
 cd "$REPO"
 npm ci --no-audit --no-fund
-NEXT_PUBLIC_SITE_URL="https://portfolio.codewithus.me" npm run build
+NEXT_PUBLIC_SITE_URL="https://arva.web.id" npm run build
 
 # out/ hanya berisi hasil build (HTML, _next/, public/), jadi aman disalin utuh.
 sudo install -d -m 755 "$WEB"

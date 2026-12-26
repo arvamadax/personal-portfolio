@@ -1,4 +1,4 @@
-# Deploy: portfolio.codewithus.me
+# Deploy: arva.web.id
 
 Situs = export statis (`out/`) yang disajikan nginx di home server, di belakang Cloudflare Tunnel.
 Proses di belakangnya (tidak ada kode server di repo ini):
@@ -39,10 +39,13 @@ Menarik kode terbaru, build (termasuk data GitHub), lalu menyalin `out/` ke `/va
 5. **Cloudflare Tunnel** (dikelola lewat `/etc/cloudflared/config.yml`). Arahkan hostname ke nginx:
    ```bash
    sudo cp /etc/cloudflared/config.yml /etc/cloudflared/config.yml.bak-portfolio
-   sudo sed -i '/hostname: portfolio.codewithus.me/{n;s|http://127.0.0.1:8080|http://127.0.0.1:8125|}' /etc/cloudflared/config.yml
+   # tambahkan "- hostname: arva.web.id" dan "- hostname: www.arva.web.id" (service: http://127.0.0.1:8125)
+   # di atas baris http_status:404
+   sudo nano /etc/cloudflared/config.yml
    sudo cloudflared tunnel --config /etc/cloudflared/config.yml ingress validate
    sudo systemctl restart cloudflared
    ```
+   DNS di zona arva.web.id (Cloudflare): CNAME `@` dan `www` ke `<id tunnel>.cfargotunnel.com`, proxied.
    SSH lewat `ssh.codewithus.me` ikut terputus saat cloudflared di-restart; login lagi setelahnya.
    Kembali ke situs lama: `sudo cp /etc/cloudflared/config.yml.bak-portfolio /etc/cloudflared/config.yml && sudo systemctl restart cloudflared`.
 6. **Planner API** (butuh `~/webformygf`):
@@ -55,7 +58,7 @@ Menarik kode terbaru, build (termasuk data GitHub), lalu menyalin `out/` ke `/va
    ```
    Cara mengisi config (URL iCal + token BRONE, `server/gas/Kode.gs` di akun Google) ada di README web-faya.
 7. **Cloudflare Access** untuk planner: Zero Trust → Access → Applications → Add → *Self-hosted*,
-   domain `portfolio.codewithus.me`, path `planner`, `api`, dan `masuk`. Policy **Allow** → *Emails* = email sendiri,
+   domain `arva.web.id`, path `planner`, `api`, dan `masuk`. Policy **Allow** → *Emails* = email sendiri,
    login **One-time PIN**, session **1 month**. Halaman publik tidak kena Access.
 
 ## Catatan
